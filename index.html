@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda | ARACELI & RENÉ</title>
+    
+    <!-- Fuentes elegantes: Lobster Two (Títulos) y Outfit como respaldo de Google Sans (Textos) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8c7355; 
+            --bg-color: #fbfaf8;
+            --text-color: #333333;
+        }
+        
+        /* Ocultar el scroll del cuerpo de la página hasta que abran el sobre */
+        body { 
+            font-family: 'Outfit', sans-serif; /* Cambio a fuente limpia */
+            color: var(--text-color); 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            padding: 0; 
+            text-align: center; 
+            overflow: hidden; 
+        }
+
+        /* =========================================
+           EFECTO DE SOBRE BLANCO TEXTURIZADO
+           ========================================= */
+        #envelope-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            visibility: visible;
+            transition: visibility 1.5s;
+        }
+
+        .door {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            background-color: #f4f4f4; 
+            background-image: url('texturas2.jpg.jpeg');
+            background-size: cover; 
+            background-blend-mode: multiply; 
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .left-door { 
+            left: 0; 
+            width: 55%; 
+            box-shadow: inset -5px 0 15px rgba(0,0,0,0.05);
+        }
+        
+        .right-door { 
+            right: 0; 
+            width: 55%; 
+            clip-path: polygon(0 50%, 25% 0, 100% 0, 100% 100%, 25% 100%);
+            filter: drop-shadow(-10px 0px 15px rgba(0,0,0,0.3)) drop-shadow(-2px 0px 4px rgba(0,0,0,0.1));
+            z-index: 10;
+        }
+
+        .wax-seal {
+            position: relative;
+            z-index: 10000;
+            width: 130px; 
+            height: 130px;
+            background: transparent;
+            background-image: url('sellodorado2.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease; 
+            filter: drop-shadow(-5px 10px 15px rgba(0,0,0,0.4));
+        }
+
+        .wax-seal:hover { 
+            transform: scale(1.05); 
+        }
+
+        /* Esta es la instrucción para que funcione el desvanecimiento */
+        @keyframes fadeInSeal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        #envelope-overlay.open .left-door { transform: translateX(-100%); }
+        #envelope-overlay.open .right-door { transform: translateX(100%); }
+        #envelope-overlay.open .wax-seal { opacity: 0; transform: scale(0); }
+        #envelope-overlay.open { visibility: hidden; transition-delay: 1.2s; }
+
+        /* =========================================
+           ESTILOS GENERALES DE LA INVITACIÓN
+           ========================================= */
+        .section { padding: 60px 20px; max-width: 800px; margin: 0 auto; }
+        
+        /* Aplicación de Lobster Two a los títulos */
+        h1, h2 { font-family: 'Cormorant Garamond', cursive; color: var(--primary-color); font-weight: 700; }
+        h1 { font-size: 4em; margin: 10px 0; line-height: 1.2; }
+        
+        /* Quitamos el text-transform uppercase porque las letras cursivas no se ven bien en mayúsculas */
+        h2 { font-size: 3em; margin-bottom: 30px; font-weight: 400; }
+        
+        p { font-size: 1.1em; line-height: 1.8; font-weight: 300; }
+        
+        .btn { background-color: var(--primary-color); color: #fff; padding: 12px 30px; text-decoration: none; border-radius: 3px; display: inline-block; margin-top: 15px; letter-spacing: 1.5px; transition: 0.3s; font-weight: 500;}
+        .btn:hover { background-color: #6b563d; }
+        
+        .locations { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 30px; }
+        .location-card { flex: 1; min-width: 250px; padding: 20px; border: 1px solid #eaeaea; background: #fff; }
+        
+        .countdown { display: flex; justify-content: center; gap: 20px; font-size: 2.5em; font-family: 'Lobster Two', cursive; color: var(--primary-color); }
+        .countdown div { display: flex; flex-direction: column; align-items: center; }
+        .countdown span { font-size: 0.35em; font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 2px; color: var(--text-color); margin-top: 5px; font-weight: 500;}
+
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        .gallery img { width: 100%; height: 350px; object-fit: cover; border-radius: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        .foto-arco {
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 200px 200px 0 0; 
+            margin: 0 auto 30px auto;
+            display: block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        form { background: #fff; padding: 40px; border-radius: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: left; }
+        label { font-size: 0.9em; font-weight: 500; display: block; margin-bottom: 8px; margin-top: 20px; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        button { width: 100%; background-color: var(--primary-color); color: white; border: none; padding: 15px; font-size: 1.1em; cursor: pointer; border-radius: 4px; margin-top: 20px; letter-spacing: 1px; font-family: 'Outfit', sans-serif; font-weight: 600;}
+        button:hover { background-color: #6b563d; }
+
+        @media (max-width: 600px) {
+            .gallery { grid-template-columns: 1fr; }
+            h1 { font-size: 3.5em; }
+            .countdown { font-size: 2em; gap: 10px; }
+            .foto-arco { height: 400px; border-radius: 150px 150px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="envelope-overlay">
+        <div class="door left-door"></div>
+        <div class="door right-door"></div>
+        <div class="wax-seal" id="open-btn">
+        </div>
+    </div>
+
+    <!-- Header / Portada con foto en arco -->
+    <div class="section" style="padding-top: 60px;">
+        <img src="Portada.jpg.jpg" alt="Araceli y René" class="foto-arco">
+        
+        <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.85em; font-weight: 500;"></p>
+        
+        <!-- Ajuste a formato de Título para que la fuente Lobster Two luzca espectacular -->
+        <h1 style="color: #333; margin-top: 20px; text-transform: uppercase; font-weight: 200;">Araceli</h1>
+<h1 style="font-size: 3.5em; color: var(--primary-color); margin: -20px 0;">&</h1>
+<h1 style="color: #333; margin-bottom: 0; text-transform: uppercase; font-weight: 200;">René</h1>
+        
+        <p style="margin-top: 24px; line-height: 1.4; text-align: center; font-size: 1.4em;">
+    Cada familia tiene una historia<br>
+    Bienvenidos a la nuestra
+</p>
+        <div style="margin: 40px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; padding: 20px 0;">
+            <!-- La fecha se mantiene limpia e imponente -->
+            <h2 style="margin: 0; font-size: 1.8em; color: var(--text-color); font-family: 'Outfit', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;">19 SEPTIEMBRE 2026</h2>
+            <p style="margin: 5px 0 0 0; letter-spacing: 2px; font-weight: 500;">Tecate, Baja California</p>
+        </div>
+    </div>
+
+    <!-- Mensaje Personalizado -->
+    <div class="section" style="background-color: #fff; max-width: 100%;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="text-transform: uppercase; font-size: 2.8em;">Con Cariño</h2>
+            <!-- Mensaje con toque cursivo en color negro -->
+            <p style="margin-top: font-size 1.8em; line-height: 1.4; color: #000000;">
+                "Para nosotros, la familia y los amigos lo son todo. Hoy celebramos el amor, y no podríamos imaginar iniciar este nuevo capítulo sin nuestro círculo más cercano a nuestro lado. Su presencia hoy, y siempre, es el mejor regalo que podríamos pedir."
+            </p>
+        </div>
+    </div>
+
+    <!-- Itinerario y Ubicaciones -->
+    <div class="section">
+        <div class="locations">
+            <div class="location-card">
+                <h3 style="font-family: 'Cormorant Garamond', serif; text-transform: uppercase; font-size: 2.2em; color: var(--primary-color); margin-top: 0;">Ceremonia</h3>
+                <p><strong>Parroquia Santa Cecilia<br>4:00pm</strong><br>Tecate, B.C.</p>
+                <a href="https://maps.app.goo.gl/BBqAYJTybyxCibG87" target="_blank" class="btn">VER UBICACIÓN</a>
+            </div>
+            <div class="location-card">
+                <h3 style="font-family: 'Cormorant Garamond', serif; text-transform: uppercase; font-size: 2.2em; color: var(--primary-color); margin-top: 0;">Recepción</h3>
+                <p><strong>Hacienda Santana<br>7:00pm</strong><br>Tecate, B.C.</p>
+                <a href="https://maps.app.goo.gl/bAcSAWiqJxfqxdLX7" target="_blank" class="btn">VER UBICACIÓN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contador -->
+    <div class="section" style="background-color: #fff; max-width: 100%;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; font-weight: 500; font-size: 0.9em;">Faltan para nuestro gran día</p>
+            <div class="countdown" id="countdown"></div>
+        </div>
+    </div>
+
+    <!-- Galería -->
+    <div class="section">
+        <h2 style="text-transform: uppercase;">Galería</h2>
+        <div class="gallery">
+            <img src="pic1.jpg.jpg" alt="Araceli y René 1">
+            <img src="pic2.jpg.jpg" alt="Araceli y René 2">
+            <img src="pic4.jpg.jpg" alt="Araceli y René 3">
+            <img src="pic3copie.jpg" alt="Araceli y René 4">
+        </div>
+    </div>
+
+    <!-- Código de Vestimenta -->
+    <div class="section" style="background-color: #fff; max-width: 100%;">
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <h2 style="text-transform: uppercase;">Detalles</h2>
+        
+        <div style="margin: 20px 0;">
+            <img src="vestimenta.png" alt="Icono de Vestimenta" style="max-width: 180px; height: auto; display: block; margin: 0 auto;">
+        </div>
+
+        <p style="margin-bottom: 20px;">
+            <strong style="letter-spacing: 2px;">VESTIMENTA</strong><br>
+            Formal<br>
+            Reservado Ivory, Blanco y cualquier tipo de Verde
+        </p>
+
+        <p>
+            Adoramos a los pequeños, sin embargo, esta celebración está destinada solo para adultos. ¡Agradecemos su comprensión! <strong><br>NO NIÑOS</strong>
+        </p>
+    </div>
+</div>
+
+    <!-- Registro Cerrado -->
+    <div class="section">
+        <h2 style="text-transform: uppercase;">¡Gracias!</h2>
+        <p>Agradecemos a todos aquellos que lograron registrarse y podrán acompañarnos en nuestro gran día. Asimismo, a quienes no lograron registrarse y no podrán acompañarnos, esperamos verlos muy pronto para celebrar juntos.</p>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('open-btn');
+        const envelope = document.getElementById('envelope-overlay');
+        
+        openBtn.addEventListener('click', () => {
+            envelope.classList.add('open');
+            document.body.style.overflow = 'auto'; 
+        });
+
+        const weddingDate = new Date('September 19, 2026 16:00:00').getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = "<div style='font-size: 1.5em; text-transform: none;'>¡Hoy es el gran día!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = `
+                <div>${days}<span>Días</span></div>
+                <div>${hours}<span>Horas</span></div>
+                <div>${minutes}<span>Minutos</span></div>
+                <div>${seconds}<span>Segs</span></div>
+            `;
+        }, 1000);
+    </script>
+
+</body>
+</html>
